@@ -10,6 +10,25 @@ A self-contained, zero-dependency procurement web application packaged in a sing
 
 ---
 
+## Product Walkthrough
+
+Watch the full narrated walkthrough (`1920x1080`, `1m 35s`, synthesized locally with Kokoro ONNX):
+
+- **[Download Full Product Walkthrough MP4 (9.0 MB, 1080p)](https://github.com/AhmdKidz/dashboard-penyedia/releases/download/walkthrough-v1/full-tour.mp4)**
+
+### Curated 2x Retina Stills (`3840x2160`)
+
+| Scene | Focus | Preview |
+| :--- | :--- | :--- |
+| **1. Executive Summary (`Ringkasan`)** | 10 headline KPIs, IKR formula, and distribution bars | ![Executive Summary](./docs/stills/01-ringkasan-overview.png) |
+| **2. Level 3 Opinion Filter** | Dynamic filtering narrowing the table to Level 3 records | ![Level 3 Filter](./docs/stills/01-ringkasan-level3-filtered.png) |
+| **3. Contractor Matrix (`K-001`)** | 7-parameter weights for Contractor classification (`Mutu 25%`) | ![Contractor Weights](./docs/stills/02-kontrak-bu-contractor-weights.png) |
+| **4. Supplier Matrix (`K-002`)** | Automatic weight shift for Supplier contracts (`Mutu 40%`) | ![Supplier Weights](./docs/stills/02-kontrak-bu-supplier-weights.png) |
+| **5. Likert Feedback (`PR`)** | 5 weighted opinion dimensions rolling up into vendor IKR | ![Likert Matrix](./docs/stills/03-kontrak-pr-likert-matrix.png) |
+| **6. Division Follow-Up (`Divisi Gedung`)** | Division KPIs and `Monitoring Tindak Lanjut` action tracker | ![Division Follow-Up](./docs/stills/04-per-divisi-followup.png) |
+
+---
+
 ## Core Modules
 
 | View | What It Tracks |
