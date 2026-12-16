@@ -68,9 +68,9 @@ const rows=C.map(c=>({no:c[0],v:V[c[1]],vi:c[1],div:c[2],nilai:c[3],kin:c[4],as:
 const divs=[...new Set(rows.map(r=>r.div))];
 const fx=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1});
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-let view='ringkasan',tab='kin',lv=0,dv=divs[0],open=null;
+let view='ringkasan',tab='kin',lv=0,dv=divs[0],selOpen=null;
 const M=[['ringkasan','Ringkasan'],['BU','Kontrak Badan Usaha'],['PR','Kontrak Perorangan / Mandor'],['divisi','Per Divisi (Tindak Lanjut)']];
-function menu(){$('#menu').innerHTML=M.map(m=>`<button class="${view==m[0]?'on':''}" onclick="view='${m[0]}';open=null;draw()">${m[1]}</button>`).join('')}
+function menu(){$('#menu').innerHTML=M.map(m=>`<button class="${view==m[0]?'on':''}" onclick="view='${m[0]}';selOpen=null;draw()">${m[1]}</button>`).join('')}
 function dist(list,fn){const n=[0,0,0,0,0,0];list.forEach(x=>n[fn(x)]++);return n}
 function bars(n,tot,sel){return [5,4,3,2,1].map(l=>{const p=tot?n[l]/tot*100:0;return `<div class="bar" style="${sel&&sel!=l?'opacity:.35':''}"><span>Level ${l} · ${K[l]}</span><span class="t"><i class="s${l}" style="width:${p}%"></i></span><b>${fx(p)}%</b><small>(${n[l]})</small></div>`}).join('')}
 function ringkasan(){
@@ -91,11 +91,11 @@ return `<h2>Ringkasan</h2><div class="sub">Penilaian Kinerja & Opini Penyedia Ba
 <div class="card"><b>Opini ${lv?'Level '+lv+' ('+K[lv]+')':'seluruh level'}</b> <span class="sub">(${list.length})</span><div class="tw"><table><tr><th>Rekanan</th><th>Divisi</th><th>IKR</th><th>Level</th><th>Kategori</th></tr>${list.map(r=>`<tr><td>${r.v[0]}</td><td>${r.div}</td><td>${fx(r.ikr)}</td><td>${lvl(r.ikr)}</td><td>${bd(ikrCat(r.ikr)[0],ikrCat(r.ikr)[1])}</td></tr>`).join('')||'<tr><td colspan=5>Tidak ada data</td></tr>'}</table></div></div>`}
 function kontrak(j){
 const L=rows.filter(r=>r.v[1]==j),t=j=='BU'?'Badan Usaha':'Perorangan / Mandor';
-const tb=`<div class="tabs"><button class="${tab=='kin'?'on':''}" onclick="tab='kin';open=null;draw()">Penilaian Kontrak (Kinerja)</button><button class="${tab=='op'?'on':''}" onclick="tab='op';draw()">Opini & Umpan Balik Rekanan</button></div>`;
+const tb=`<div class="tabs"><button class="${tab=='kin'?'on':''}" onclick="tab='kin';selOpen=null;draw()">Penilaian Kontrak (Kinerja)</button><button class="${tab=='op'?'on':''}" onclick="tab='op';draw()">Opini & Umpan Balik Rekanan</button></div>`;
 let body;
 if(tab=='kin'){
-body=`<div class="card tw"><table><tr><th>No. Kontrak</th><th>Rekanan</th><th>Klasifikasi</th><th>Divisi Pengguna</th><th>Nilai (Rp M)</th><th>Skor</th><th>Kategori</th></tr>${L.map(r=>{const c=kinCat(r.kin);return `<tr class="cl" onclick="open='${r.no}';draw()"><td>${r.no}</td><td>${r.v[0]}</td><td>${r.v[2]}</td><td>${r.div}</td><td>${fx(r.nilai)}</td><td>${r.kin??'–'}</td><td>${bd(c[0],c[1])}</td></tr>`}).join('')}</table></div><div class="note">Klik baris untuk melihat rincian bobot parameter (sesuai klasifikasi rekanan). Kinerja dinilai tiap 3 bulan untuk kontrak ≥ 6 bulan.</div>`;
-const r=L.find(x=>x.no==open);
+body=`<div class="card tw"><table><tr><th>No. Kontrak</th><th>Rekanan</th><th>Klasifikasi</th><th>Divisi Pengguna</th><th>Nilai (Rp M)</th><th>Skor</th><th>Kategori</th></tr>${L.map(r=>{const c=kinCat(r.kin);return `<tr class="cl" onclick="selOpen='${r.no}';draw()"><td>${r.no}</td><td>${r.v[0]}</td><td>${r.v[2]}</td><td>${r.div}</td><td>${fx(r.nilai)}</td><td>${r.kin??'–'}</td><td>${bd(c[0],c[1])}</td></tr>`}).join('')}</table></div><div class="note">Klik baris untuk melihat rincian bobot parameter (sesuai klasifikasi rekanan). Kinerja dinilai tiap 3 bulan untuk kontrak ≥ 6 bulan.</div>`;
+const r=L.find(x=>x.no==selOpen);
 if(r){const w=KL.indexOf(r.v[2]),s=r.kin==null?null:lvl(r.kin);
 body+=`<div class="card" style="margin-top:12px"><b>${r.no} · ${r.v[0]}</b> <span class="sub">Bobot parameter – ${r.v[2]}</span><div class="tw"><table><tr><th>Parameter</th><th>Bobot</th><th>Skor (ilustrasi)</th></tr>${PW.map(p=>`<tr><td>${p[0]}</td><td>${p[1][w]}%</td><td>${s==null?'Belum dinilai':s+' / 5'}</td></tr>`).join('')}</table></div><div class="note">Penilai: sesuai Tabel Kewenangan Penilaian (mis. Project Manager → disetujui VP Operasi Divisi Terkait).</div></div>`}
 }else{
